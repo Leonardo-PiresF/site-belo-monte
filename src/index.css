@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Belo Monte Sorveteria – design system
+   Friendly, creamy, blue & white. All colors HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 50% 99%;
+    --foreground: 215 45% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 45% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 45% 18%;
+
+    /* Brand blue from logo */
+    --primary: 205 55% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 200 75% 62%;
+    --primary-deep: 212 60% 28%;
+
+    --secondary: 200 60% 94%;
+    --secondary-foreground: 212 60% 28%;
+
+    --muted: 210 35% 96%;
+    --muted-foreground: 215 20% 45%;
+
+    /* Creamy accent */
+    --accent: 35 65% 92%;
+    --accent-foreground: 215 45% 18%;
+    --cream: 38 60% 95%;
+    --vanilla: 42 70% 88%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 90%;
+    --input: 210 30% 90%;
+    --ring: 205 55% 42%;
+
+    --radius: 1.25rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(200 80% 96%) 0%, hsl(210 70% 90%) 50%, hsl(200 60% 94%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    --gradient-cream: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--background)) 100%);
+
+    --shadow-soft: 0 10px 30px -12px hsl(205 55% 42% / 0.18);
+    --shadow-card: 0 8px 24px -10px hsl(212 60% 28% / 0.15);
+    --shadow-glow: 0 0 50px hsl(200 75% 62% / 0.35);
+
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background-image:
+      radial-gradient(circle at 10% 0%, hsl(200 80% 96%) 0%, transparent 40%),
+      radial-gradient(circle at 90% 100%, hsl(35 65% 96%) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .container-soft {
+    @apply container max-w-6xl;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-primary { background: var(--gradient-primary); }
+  .bg-gradient-cream { background: var(--gradient-cream); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.7s ease-out both; }
+}
